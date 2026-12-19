@@ -21,6 +21,8 @@ permissions:
 
 jobs:
   container:
+    # Copies of this template must not build or publish this repository's image.
+    if: github.repository == 'tcu-mikawalab/TeX-templates'
     strategy:
       fail-fast: false
       matrix:
@@ -70,7 +72,7 @@ jobs:
           retention-days: 1
 
   publish:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.repository == 'tcu-mikawalab/TeX-templates' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: container
     runs-on: ubuntu-26.04
     permissions:
