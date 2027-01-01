@@ -9,7 +9,7 @@
   },
   "overrides": {
     "textlint": {
-      "glob": "^14.0.2"
+      "glob": "^15.0.14"
     }
   }
 }
